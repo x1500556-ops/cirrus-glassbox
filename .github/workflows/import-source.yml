@@ -1,0 +1,35 @@
+name: Import published source
+
+on:
+  push:
+    paths:
+      - '.release/import-source'
+
+permissions:
+  contents: write
+
+jobs:
+  import-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download and verify the source archive
+        run: |
+          curl -fsSL -o /tmp/cirrus-glassbox-source.tar.gz https://cirrus-glassbox-w454xn.freebuff.site/assets/cirrus-glassbox-source.tar.gz
+          echo "be7a7fc87084fa1d385a546bab8a15c777c88b8120adb1b03dca7400ac05a309  /tmp/cirrus-glassbox-source.tar.gz" | sha256sum -c -
+      - name: Unpack the source and commit it
+        run: |
+          tar -xzf /tmp/cirrus-glassbox-source.tar.gz -C .
+          rm -rf .github/workflows/import-source.yml .release
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to import."
+          else
+            git commit -m "Import full Cirrus and Glassbox source"
+            git push
+          fi
