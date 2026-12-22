@@ -1,0 +1,13 @@
+{
+  "name": "northstar-notes",
+  "version": "1.4.0",
+  "description": "A small notes app with a searchable notebook.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node live-server.mjs"
+  },
+  "dependencies": {
+    "express": "^4.19.0",
+    "fuse.js": "^7.0.0"
+  }
+}

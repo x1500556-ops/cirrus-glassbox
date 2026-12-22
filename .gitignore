@@ -1,0 +1,11 @@
+node_modules/
+coverage/
+.wrangler/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Cirrus runtime data (account database, files, trash)
+cloud-os/data/

@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cirrus &amp; Glassbox — your own sky, your own tools</title>
+  <meta name="description" content="Cirrus is a private, self-hostable cloud desktop for the browser. Glassbox is a local app reverse-engineering workbench for the terminal and MCP agents. Both are open source.">
+  <meta name="theme-color" content="#071321">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="sections.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Cirrus and Glassbox — back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 16.4a4 4 0 0 1 .4-8 5.5 5.5 0 0 1 10.6 1.2 3.5 3.5 0 0 1-.2 6.8z"/><circle cx="17.4" cy="7.2" r="1.7" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="brand-name">Cirrus</span>
+        <span class="brand-x" aria-hidden="true">&amp;</span>
+        <span class="brand-glass">Glassbox</span>
+      </a>
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#cirrus">Cirrus</a>
+        <a href="#glassbox">Glassbox</a>
+        <a href="#start">Get started</a>
+      </nav>
+      <a class="nav-github" href="https://github.com/x1500556-ops/cirrus-glassbox" target="_blank" rel="noopener noreferrer" aria-label="View Cirrus and Glassbox on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.19-.02-2.15-3.2.7-3.87-1.55-3.87-1.55-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow light">Open source · Local-first · JavaScript</p>
+          <h1 id="hero-title">Your own sky.<em>Your own tools.</em></h1>
+          <p class="hero-lede">Cirrus is a private cloud computer that lives in your browser. Glassbox is a local workbench that shows how other apps work. Both run on your machine, and both are yours to keep.</p>
+          <div class="hero-actions">
+            <a class="btn btn-amber" href="#cirrus">Explore Cirrus
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#glassbox">Meet Glassbox</a>
+          </div>
+          <ul class="hero-facts" aria-label="Project facts">
+            <li><strong>2</strong> projects</li>
+            <li><strong>33</strong> tests passing</li>
+            <li><strong>0</strong> trackers</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual">
+          <span class="float-pill"><i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></i> Runs on your server</span>
+          <div class="browser-frame">
+            <div class="browser-bar" aria-hidden="true">
+              <span class="browser-dots"><i></i><i></i><i></i></span>
+              <span class="browser-url">cirrus · your private cloud</span>
+              <span class="browser-bar-space"></span>
+            </div>
+            <img src="assets/cirrus-files.jpg" width="1280" height="818" alt="The Cirrus desktop: a Files window over an aurora wallpaper with a dock of apps.">
+          </div>
+          <div class="float-cli" aria-hidden="true">
+            <div class="float-cli-head"><i></i> Glassbox · local investigation</div>
+            <div><span class="dim">$</span> glassbox investigate ./app \</div>
+            <div>&nbsp;&nbsp;<span class="s">"How does search work?"</span></div>
+            <div><span class="ok">✓</span> evidence found · <span class="dim">GET /api/search 200</span></div>
+            <div><span class="ok">✓</span> report + recreation guide saved</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="values" aria-label="Principles">
+      <div class="wrap">
+        <ul class="values-row">
+          <li>Open source · MIT</li>
+          <li>No telemetry</li>
+          <li>Docker ready</li>
+          <li>MCP native</li>
+          <li>Self-hosted</li>
+          <li>JavaScript end to end</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CIRRUS -->
+    <section class="section section-paper" id="cirrus" aria-labelledby="cirrus-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">01 — Cirrus</p>
+            <h2 id="cirrus-title">A real desktop,<br><em>on your own server.</em></h2>
+          </div>
+          <p class="lede">Files, notes, music, a terminal and everyday apps in one calm browser workspace. You host it, so your data stays on hardware you control.</p>
+        </div>
+
+        <div class="gallery reveal">
+          <div class="shot-row">
+            <figure class="shot">
+              <div class="shot-frame">
+                <img src="assets/cirrus-launcher.jpg" width="1280" height="818" loading="lazy" alt="The Cirrus launcher with app icons and a list of recent files.">
+              </div>
+              <figcaption><strong>Launcher.</strong> Apps and recent files in one keystroke.</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shot-frame">
+                <img src="assets/cirrus-app-center.jpg" width="1280" height="818" loading="lazy" alt="Cirrus App Center showing built-in apps and optional Calculator and Paint apps.">
+              </div>
+              <figcaption><strong>App Center.</strong> Core tools plus optional apps stored with your account.</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shot-frame">
+                <img src="assets/cirrus-photos.jpg" width="1280" height="818" loading="lazy" alt="The Cirrus Photos viewer showing an image from the user's Pictures folder.">
+              </div>
+              <figcaption><strong>Photos &amp; media.</strong> Images, audio, PDFs and video from your own storage.</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="features reveal">
+          <article class="feature">
+            <span class="feature-icon tint-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+            <h3>Feels like a desktop</h3>
+            <p>Draggable windows, a dock, launcher, desktop icons and right-click menus. Global search opens with Ctrl or Cmd + K. On phones, windows become full-screen sheets.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon tint-sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+            <h3>Files that stay yours</h3>
+            <p>Upload files or whole folders by button or drag-and-drop. Create folders, rename, copy, star, search contents and open each file in the right app.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon tint-mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg></span>
+            <h3>Apps for every day</h3>
+            <p>Editor with Markdown preview, a safe virtual Terminal, Photos, Music, PDF and video viewers, Trash, Settings, Calculator and a canvas Paint app.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon tint-coral" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/><path d="M10 11v5M14 11v5"/></svg></span>
+            <h3>Trash, search, storage</h3>
+            <p>Deleted items go to a real trash with restore and conflict-safe names. Search finds names and text inside files. A live meter shows what your cloud uses.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon tint-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.4 3 8.4 7.5 9.5 4.5-1.1 7.5-5.1 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg></span>
+            <h3>Private by default</h3>
+            <p>Scrypt passwords, HttpOnly cookie sessions, CSRF tokens, login rate limits, strict CSP and path confinement. No CDN, no analytics, no third-party calls.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon tint-sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span>
+            <h3>Yours to host</h3>
+            <p>Run with Node 24 and built-in SQLite, or one Docker Compose service. Everything persistent lives in one data folder or volume for easy backup.</p>
+          </article>
+        </div>
+
+        <div class="pocket reveal">
+          <div>
+            <p class="eyebrow">Small screens, full desktop</p>
+            <h3>Your whole desktop fits in your pocket.</h3>
+            <p>The same files, launcher and apps adapt to any browser. Open the dock on your phone and pick up where you left off.</p>
+          </div>
+          <div class="pocket-phone">
+            <img src="assets/cirrus-mobile.jpg" width="390" height="844" loading="lazy" alt="Cirrus on a narrow mobile screen, showing the Files app with icons and a scrollable dock.">
+          </div>
+        </div>
+
+        <div class="run-panel reveal">
+          <div class="run-copy">
+            <p class="eyebrow">Two commands to launch</p>
+            <h3>Bring your cloud online.</h3>
+            <p>Start on your laptop in a minute, or keep it running on a server. The first visit asks you to create the owner account. After that, sign in from any browser that can reach it.</p>
+            <ul class="run-tags" aria-label="Requirements">
+              <li>Node 24+</li>
+              <li>SQLite</li>
+              <li>Docker Compose</li>
+              <li>512 MB uploads</li>
+            </ul>
+          </div>
+          <div class="code-shell" data-tabs>
+            <div class="code-head" role="tablist" aria-label="Cirrus start commands">
+              <button class="code-tab" type="button" role="tab" id="tab-cirrus-local" aria-controls="panel-cirrus-local" aria-selected="true" data-tab-target="panel-cirrus-local">Local</button>
+              <button class="code-tab" type="button" role="tab" id="tab-cirrus-docker" aria-controls="panel-cirrus-docker" aria-selected="false" tabindex="-1" data-tab-target="panel-cirrus-docker">Docker</button>
+              <button class="copy-btn" type="button" data-copy aria-label="Copy commands">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <pre role="tabpanel" id="panel-cirrus-local" aria-labelledby="tab-cirrus-local"><code><span class="c"># run on your machine, then open http://localhost:3000</span>
+<span class="p">$</span> cd cloud-os
+<span class="p">$</span> npm install
+<span class="p">$</span> npm start</code></pre>
+            <pre role="tabpanel" id="panel-cirrus-docker" aria-labelledby="tab-cirrus-docker" hidden><code><span class="c"># keep it running on your own server</span>
+<span class="p">$</span> cd cloud-os
+<span class="p">$</span> docker compose up -d --build
+
+<span class="c"># files, trash and account stay in the cirrus-data volume</span>
+<span class="c"># put it behind HTTPS before you open it to the internet</span></code></pre>
+          </div>
+        </div>
+        <p class="note-line">The live Cirrus server needs Node and a persistent disk, so it is not hosted on this page. <a href="https://github.com/x1500556-ops/cirrus-glassbox/blob/main/cloud-os/README.md" target="_blank" rel="noopener noreferrer">Read the self-hosting guide</a> for HTTPS, backups and the security model.</p>
+      </div>
+    </section>
+
+    <!-- GLASSBOX -->
+    <section class="section section-glass" id="glassbox" aria-labelledby="glassbox-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow light">02 — Glassbox</p>
+            <h2 id="glassbox-title">See how an app works.<br><em>Then build your own.</em></h2>
+          </div>
+          <p class="lede">Ask a plain-English question about an app or a binary. Glassbox gathers code, runtime and binary clues, explains the flow, and writes a clean-room guide to recreate it.</p>
+        </div>
+
+        <div class="glass-stage reveal">
+          <div class="ask-card" aria-label="Example Glassbox investigation">
+            <div class="ask-head">
+              <strong>Ask Glassbox</strong>
+              <span><i></i> local · deterministic</span>
+            </div>
+            <div class="ask-msg">
+              <span class="ask-avatar" aria-hidden="true">You</span>
+              <div class="bubble user">How does search work in this app?</div>
+            </div>
+            <div class="ask-msg bot">
+              <span class="ask-avatar" aria-hidden="true">G</span>
+              <div class="bubble bot">The interface has a matching search control. The client calls <code>GET /api/files/search</code> and the server exposes that route. Glassbox linked both sides and rated the finding <strong>high confidence</strong>.</div>
+            </div>
+            <div class="evidence-stack" aria-label="Example evidence">
+              <div class="ev"><span class="ev-id">E1</span><span class="ev-kind">API</span><span class="ev-text">Exposes GET /api/files/search</span><span class="ev-path">server/app.js:843</span></div>
+              <div class="ev"><span class="ev-id">E2</span><span class="ev-kind">API</span><span class="ev-text">Calls GET /api/files/search</span><span class="ev-path">public/js/api.js:111</span></div>
+              <div class="ev"><span class="ev-id">E3</span><span class="ev-kind k-shot">Shot</span><span class="ev-text">Before → after screenshots</span><span class="ev-path">evidence/*.png</span></div>
+              <div class="ev"><span class="ev-id">E4</span><span class="ev-kind k-ipc">IPC</span><span class="ev-text">“search-files”: renderer → main</span><span class="ev-path">preload.js · main.js</span></div>
+            </div>
+          </div>
+
+          <div class="report-wrap">
+            <span class="stamp">High confidence</span>
+            <figure class="report-frame">
+              <img src="assets/glassbox-report.jpg" width="1100" height="859" loading="lazy" alt="A Glassbox investigation report showing the summary, flow and evidence for search in a local web app.">
+              <figcaption><strong>report.html</strong><span>summary · flow · evidence · limits · recreation</span></figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="features on-dark reveal">
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/></svg></span>
+            <h3>Plain English, not a data dump</h3>
+            <p>A short answer, numbered flow steps tied to evidence IDs, a confidence level with reasons, and an honest list of what was not checked.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon tint-sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></span>
+            <h3>Evidence you can inspect</h3>
+            <p>Code excerpts with file and line, API calls, IPC channel pairs, native symbols and strings, disassembly excerpts, screenshots and network requests.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon tint-mint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span>
+            <h3>JavaScript &amp; Electron</h3>
+            <p>Source, bundles, preload, renderer and main-process files. Links <code>ipcRenderer</code> to <code>ipcMain</code> and reads <code>.asar</code> archives in place.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon tint-coral" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 9h6v6H9zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
+            <h3>Native binaries, static only</h3>
+            <p>ELF, Mach-O and PE files: strings with offsets, symbols, and disassembly when tools exist. Glassbox never executes a native target.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m7 9 3 3-3 3M12.5 15H17"/></svg></span>
+            <h3>Terminal and MCP</h3>
+            <p>Ask from your shell or through six MCP tools in Claude Desktop, Claude Code, Cursor, Codex and other agents. Both use the same saved cases.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon tint-sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span>
+            <h3>Safe, repeatable setup</h3>
+            <p>Checks your tools first and asks before each change. Backs up AI client configs, logs every run, and gives you <code>setup</code>, <code>doctor</code> and rerun commands.</p>
+          </article>
+        </div>
+
+        <div class="run-panel glass-run reveal">
+          <div class="run-copy">
+            <p class="eyebrow">Guided install</p>
+            <h3>Point it at an app. Ask a question.</h3>
+            <p>The installer checks what is available and asks before it changes anything. Cases, reports, screenshots and setup history stay under <code>~/.glassbox</code> on your machine.</p>
+            <ul class="tool-pills" aria-label="MCP tools">
+              <li>investigate_feature</li>
+              <li>list_investigations</li>
+              <li>get_investigation</li>
+              <li>get_recreation_guide</li>
+              <li>get_evidence</li>
+              <li>list_capabilities</li>
+            </ul>
+          </div>
+          <div class="code-shell" data-tabs>
+            <div class="code-head" role="tablist" aria-label="Glassbox commands">
+              <button class="code-tab" type="button" role="tab" id="tab-glass-cli" aria-controls="panel-glass-cli" aria-selected="true" data-tab-target="panel-glass-cli">Terminal</button>
+              <button class="code-tab" type="button" role="tab" id="tab-glass-mcp" aria-controls="panel-glass-mcp" aria-selected="false" tabindex="-1" data-tab-target="panel-glass-mcp">MCP config</button>
+              <button class="copy-btn" type="button" data-copy aria-label="Copy commands">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <pre role="tabpanel" id="panel-glass-cli" aria-labelledby="tab-glass-cli"><code><span class="c"># guided install: asks before every change</span>
+<span class="p">$</span> cd glassbox &amp;&amp; ./setup.sh
+
+<span class="c"># investigate source, an Electron archive, or a binary</span>
+<span class="p">$</span> glassbox investigate ./my-app <span class="s">"How does search work?"</span>
+
+<span class="c"># watch a running page and capture screenshots</span>
+<span class="p">$</span> glassbox probe http://localhost:3000 <span class="s">"How does search work?"</span>
+
+<span class="c"># revisit saved cases and evidence</span>
+<span class="p">$</span> glassbox cases list
+<span class="p">$</span> glassbox cases open &lt;case-id&gt;</code></pre>
+            <pre role="tabpanel" id="panel-glass-mcp" aria-labelledby="tab-glass-mcp" hidden><code><span class="c">// setup can add this for detected clients, or run:</span>
+<span class="c">// glassbox mcp-config</span>
+{
+  <span class="k">"mcpServers"</span>: {
+    <span class="k">"glassbox"</span>: {
+      <span class="k">"command"</span>: <span class="s">"node"</span>,
+      <span class="k">"args"</span>: [<span class="s">"/abs/path/glassbox/bin/glassbox.js"</span>, <span class="s">"mcp"</span>]
+    }
+  }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GET STARTED -->
+    <section class="section section-start" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">03 — Get started</p>
+            <h2 id="start-title">Pick a door.<br><em>Start building.</em></h2>
+          </div>
+          <p class="lede">Both projects are open source under the MIT license. Clone the repository, follow one of the guides, and keep everything on hardware you control.</p>
+        </div>
+
+        <div class="start-grid reveal">
+          <article class="start-card">
+            <span class="start-kicker"><span>01</span> Your cloud</span>
+            <h3>Bring Cirrus online.</h3>
+            <p>A Node server and one data folder. Or a single container on your own server.</p>
+            <ol class="start-steps">
+              <li><span class="step-dot">1</span><span>Clone the repo and enter <code>cloud-os</code>.</span></li>
+              <li><span class="step-dot">2</span><span>Run <code>npm install &amp;&amp; npm start</code>, or <code>docker compose up -d --build</code>.</span></li>
+              <li><span class="step-dot">3</span><span>Open port 3000 and create your owner account.</span></li>
+            </ol>
+            <div class="start-actions">
+              <a class="btn btn-ink" href="https://github.com/x1500556-ops/cirrus-glassbox/blob/main/cloud-os/README.md" target="_blank" rel="noopener noreferrer">Cirrus setup guide
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+              <a class="btn btn-outline" href="https://github.com/x1500556-ops/cirrus-glassbox/tree/main/cloud-os" target="_blank" rel="noopener noreferrer">Browse source</a>
+            </div>
+          </article>
+
+          <article class="start-card start-glass">
+            <span class="start-kicker"><span>02</span> Your workbench</span>
+            <h3>Start asking questions.</h3>
+            <p>One guided command sets up screenshot support, detected MCP clients and your case history.</p>
+            <ol class="start-steps">
+              <li><span class="step-dot">1</span><span>Clone the repo and enter <code>glassbox</code>.</span></li>
+              <li><span class="step-dot">2</span><span>Run <code>./setup.sh</code> and answer the prompts.</span></li>
+              <li><span class="step-dot">3</span><span>Run <code>glassbox investigate ./app "How does …?"</code> or ask through your MCP client.</span></li>
+            </ol>
+            <div class="start-actions">
+              <a class="btn btn-ink" href="https://github.com/x1500556-ops/cirrus-glassbox/blob/main/glassbox/README.md" target="_blank" rel="noopener noreferrer">Glassbox setup guide
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+              </a>
+              <a class="btn btn-outline" href="https://github.com/x1500556-ops/cirrus-glassbox/tree/main/glassbox" target="_blank" rel="noopener noreferrer">Browse source</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="closing reveal">
+          <div>
+            <p class="eyebrow">Open source · MIT license</p>
+            <h3>Your server. Your terminal. <em>Your rules.</em></h3>
+          </div>
+          <div class="closing-actions">
+            <a class="btn btn-amber" href="https://github.com/x1500556-ops/cirrus-glassbox" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.19-.02-2.15-3.2.7-3.87-1.55-3.87-1.55-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              View the code on GitHub
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/x1500556-ops/cirrus-glassbox#readme" target="_blank" rel="noopener noreferrer">Read the README</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Cirrus and Glassbox — back to top">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 16.4a4 4 0 0 1 .4-8 5.5 5.5 0 0 1 10.6 1.2 3.5 3.5 0 0 1-.2 6.8z"/><circle cx="17.4" cy="7.2" r="1.7" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <span class="brand-name">Cirrus</span>
+            <span class="brand-x" aria-hidden="true">&amp;</span>
+            <span class="brand-glass">Glassbox</span>
+          </a>
+          <p>Two local-first tools for people who want to own their files, their apps, and their understanding of how software works.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <strong>Cirrus</strong>
+            <a href="https://github.com/x1500556-ops/cirrus-glassbox/blob/main/cloud-os/README.md" target="_blank" rel="noopener noreferrer">Setup guide</a>
+            <a href="https://github.com/x1500556-ops/cirrus-glassbox/tree/main/cloud-os" target="_blank" rel="noopener noreferrer">Source &amp; Docker</a>
+            <a href="https://github.com/x1500556-ops/cirrus-glassbox/blob/main/cloud-os/README.md#security-model" target="_blank" rel="noopener noreferrer">Security model</a>
+          </div>
+          <div class="footer-col">
+            <strong>Glassbox</strong>
+            <a href="https://github.com/x1500556-ops/cirrus-glassbox/blob/main/glassbox/README.md" target="_blank" rel="noopener noreferrer">Setup guide</a>
+            <a href="https://github.com/x1500556-ops/cirrus-glassbox/blob/main/glassbox/README.md#connecting-ai-agents-with-mcp" target="_blank" rel="noopener noreferrer">MCP &amp; prompts</a>
+            <a href="https://github.com/x1500556-ops/cirrus-glassbox/blob/main/glassbox/README.md#privacy-and-safety" target="_blank" rel="noopener noreferrer">Privacy &amp; safety</a>
+          </div>
+          <div class="footer-col">
+            <strong>Project</strong>
+            <a href="https://github.com/x1500556-ops/cirrus-glassbox" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+            <a href="https://github.com/x1500556-ops/cirrus-glassbox/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT license</a>
+            <a href="assets/cirrus-glassbox-source.tar.gz" download>Source archive (.tar.gz)</a>
+            <a href="https://github.com/x1500556-ops/cirrus-glassbox/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span><span class="dot"></span>© 2026 Cirrus &amp; Glassbox · Open source under MIT</span>
+        <span>No cookies, no analytics, no third-party scripts on this page.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

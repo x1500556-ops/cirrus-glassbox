@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Cirrus is your private, self-hosted cloud computer: files, notes, music and everyday tools in one calm desktop, opened from any browser.">
+  <meta name="theme-color" content="#091321">
+  <title>Cirrus — your private cloud computer</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/css/shell.css">
+  <link rel="stylesheet" href="/css/overlays.css">
+  <link rel="stylesheet" href="/css/files.css">
+  <link rel="stylesheet" href="/css/media.css">
+  <link rel="stylesheet" href="/css/apps.css">
+  <link rel="stylesheet" href="/css/settings.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <div id="boot" class="boot-screen" role="status" aria-live="polite">
+    <span class="boot-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="48" height="48" fill="none">
+        <circle cx="16" cy="16" r="14.2" stroke="currentColor" stroke-width="1.4" opacity=".38"/>
+        <circle cx="16.4" cy="13" r="4.1" fill="currentColor"/>
+        <path d="M6.6 20.2c2.2-4.8 6-7.3 9.8-7.3 3.2 0 5.9 1.4 8 4.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M8.4 24h15.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".72"/>
+      </svg>
+    </span>
+    <span class="boot-name">Cirrus</span>
+    <span class="boot-status"><span class="spinner"></span>Waking your cloud…</span>
+  </div>
+
+  <div id="auth" class="auth hidden"></div>
+
+  <div id="desktop" class="desktop hidden" data-wallpaper="dawn" data-accent="amber">
+    <div class="wallpaper" aria-hidden="true">
+      <span class="wall-glow wall-glow-a"></span>
+      <span class="wall-glow wall-glow-b"></span>
+      <span class="wall-glow wall-glow-c"></span>
+      <span class="wall-ridge wall-ridge-a"></span>
+      <span class="wall-ridge wall-ridge-b"></span>
+      <span class="wall-grain"></span>
+    </div>
+
+    <header class="topbar" id="topbar">
+      <button class="brand-btn" id="brand-btn" type="button" aria-label="Open app launcher" title="Apps and recent files">
+        <span class="brand-btn-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="none">
+            <circle cx="16" cy="16" r="14.2" stroke="currentColor" stroke-width="1.5" opacity=".38"/>
+            <circle cx="16.4" cy="13" r="4.1" fill="currentColor"/>
+            <path d="M6.6 20.2c2.2-4.8 6-7.3 9.8-7.3 3.2 0 5.9 1.4 8 4.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M8.4 24h15.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".72"/>
+          </svg>
+        </span>
+        <span class="brand-btn-name">Cirrus</span>
+      </button>
+
+      <div class="topbar-title" id="topbar-title" aria-live="polite">Desktop</div>
+
+      <div class="topbar-actions">
+        <button class="top-search" id="open-search" type="button" title="Search files and apps" aria-label="Search files and apps">
+          <svg class="ico" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m20 20-4.2-4.2"/></svg>
+          <span class="top-search-label">Search files and apps</span>
+          <kbd id="search-kbd">Ctrl K</kbd>
+        </button>
+        <div class="clock" id="clock" aria-label="Current time and date">
+          <span class="clock-time" id="clock-time">—</span>
+          <span class="clock-date" id="clock-date"></span>
+        </div>
+        <button class="user-btn" id="user-btn" type="button" aria-label="Account menu" aria-haspopup="menu">
+          <span class="avatar" id="avatar-initial">C</span>
+          <span class="user-name" id="user-name"></span>
+          <svg class="ico user-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5.5 9.5 6.5 6.5 6.5-6.5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="desktop-area" id="desktop-area" aria-label="Desktop">
+      <div class="desktop-icons" id="desktop-icons" role="list" aria-label="Desktop files"></div>
+      <div class="windows-layer" id="windows-layer"></div>
+      <div class="desktop-drop-hint" aria-hidden="true">
+        <div class="desktop-drop-card">
+          <span class="desktop-drop-ico">
+            <svg class="ico" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4.5M7 9.5l5-5 5 5"/><path d="M4 15.5v2.8A2.2 2.2 0 0 0 6.2 20.5h11.6a2.2 2.2 0 0 0 2.2-2.2v-2.8"/></svg>
+          </span>
+          <strong>Drop to upload to your Desktop</strong>
+          <span>Your files land in /Desktop</span>
+        </div>
+      </div>
+    </main>
+
+    <nav class="dock-wrap" aria-label="Dock">
+      <div class="dock" id="dock"></div>
+    </nav>
+
+    <input type="file" id="desktop-upload" multiple hidden>
+  </div>
+
+  <div id="overlays"></div>
+  <div id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="noscript">Cirrus needs JavaScript to open your desktop. Enable JavaScript in your browser and reload this page.</div>
+  </noscript>
+</body>
+</html>

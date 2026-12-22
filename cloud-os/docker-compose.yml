@@ -1,0 +1,32 @@
+services:
+  cirrus:
+    build: .
+    image: cirrus-cloud-os:local
+    restart: unless-stopped
+    init: true
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      DATA_DIR: /data
+      HOST: 0.0.0.0
+      PORT: 3000
+      MAX_UPLOAD_MB: "${MAX_UPLOAD_MB:-512}"
+      SESSION_DAYS: "${SESSION_DAYS:-30}"
+      COOKIE_SECURE: "${COOKIE_SECURE:-0}"
+      TRUST_PROXY: "${TRUST_PROXY:-0}"
+    volumes:
+      - cirrus-data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/api/health > /dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  cirrus-data:
+    name: cirrus-data

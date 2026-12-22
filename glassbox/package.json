@@ -1,0 +1,31 @@
+{
+  "name": "glassbox-recon",
+  "version": "0.1.0",
+  "description": "Glassbox — a local app reverse-engineering workbench for the terminal and MCP agents.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "glassbox": "bin/glassbox.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "setup.sh",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "node bin/glassbox.js --help",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "setup": "node bin/glassbox.js setup",
+    "mcp": "node bin/glassbox.js mcp"
+  },
+  "dependencies": {
+    "@electron/asar": "^4.3.4",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "playwright": "^1.66.1",
+    "zod": "^4.6.7"
+  }
+}

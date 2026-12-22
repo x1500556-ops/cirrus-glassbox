@@ -1,0 +1,350 @@
+/* ==========================================================================
+   Cirrus — responsive rules and reduced motion
+   ========================================================================== */
+
+@media (max-width: 1180px) {
+  .top-search-label { display: none; }
+  .top-search { padding: 0 6px; }
+  .files-side { width: 188px; }
+  .music-side { width: 262px; }
+}
+
+@media (max-width: 1000px) {
+  .topbar-title { display: none; }
+  .topbar { grid-template-columns: 1fr auto; }
+  .clock-date { display: none; }
+  .files-row { grid-template-columns: minmax(0, 1fr) 72px 94px 32px; }
+  .photos-grid { grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); }
+}
+
+@media (max-width: 880px) {
+  .user-name, .user-chevron { display: none; }
+  .user-btn { padding: 0 3px; }
+  .auth-shell { grid-template-columns: 1fr; }
+  .auth-hero { padding: 24px 22px 18px; gap: 20px; min-height: 0; }
+  .auth-hero::before { height: 48%; opacity: 0.5; }
+  .auth-hero-inner { margin: 0; padding: 6px 0 2px; max-width: 560px; }
+  .auth-eyebrow { margin-bottom: 11px; font-size: 10px; }
+  .auth-headline { font-size: clamp(36px, 8.6vw, 54px); margin-bottom: 11px; }
+  .auth-lede { font-size: 13.5px; line-height: 1.55; margin-bottom: 0; }
+  .auth-points, .auth-hero-foot, .auth-orbit { display: none; }
+  .auth-panel { align-items: start; padding: 16px 14px 30px; }
+  .auth-card { width: min(100%, 480px); margin: 0 auto; border-radius: 22px; padding: 22px 19px 19px; }
+  .auth-card-title { font-size: 31px; }
+  .auth-card-sub { margin-bottom: 16px; }
+  .auth-input { height: 46px; font-size: 16px; }
+}
+
+@media (max-width: 760px) {
+  :root { --topbar-h: 50px; --dock-reserve: 82px; }
+
+  .topbar { padding: 0 9px 0 5px; gap: 6px; }
+  .brand-btn { height: 36px; padding: 0 8px 0 4px; gap: 5px; }
+  .brand-btn-name { font-size: 21px; }
+  .topbar-actions { gap: 5px; }
+  .top-search { width: 34px; height: 34px; padding: 0; justify-content: center; border-radius: 10px; }
+  .top-search kbd { display: none; }
+  .clock { padding: 0 2px; }
+  .clock-time { font-size: 12px; }
+  .avatar { width: 27px; height: 27px; }
+  .desktop-icons { display: none; }
+
+  /* Windows become full-screen sheets above the dock */
+  .window,
+  .window.maximized {
+    left: 6px !important;
+    top: 5px !important;
+    width: calc(100% - 12px) !important;
+    height: calc(100% - 82px) !important;
+    min-width: 0;
+    min-height: 0;
+    border-radius: 19px;
+    box-shadow: 0 22px 50px -18px rgba(2, 8, 20, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.35) inset;
+  }
+  .window.entering { transform: translateY(14px) scale(0.985); }
+  .resize-handle { display: none; }
+  .win-titlebar { height: 44px; padding: 0 7px 0 11px; cursor: default; touch-action: auto; }
+  .win-title { gap: 7px; }
+  .win-title-text { font-size: 12px; }
+  .win-btn { width: 31px; height: 31px; }
+  .win-controls .win-btn:nth-child(2) { display: none; }
+  .win-body > .app { font-size: 13px; }
+
+  /* Dock */
+  .dock-wrap { left: 6px; right: 6px; bottom: calc(7px + env(safe-area-inset-bottom, 0px)); transform: none; max-width: none; }
+  .dock {
+    justify-content: flex-start; gap: 3px; padding: 6px 7px 7px; border-radius: 20px;
+    overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .dock::-webkit-scrollbar { display: none; }
+  .dock-app { width: 43px; height: 43px; flex-shrink: 0; }
+  .dock-app:hover { transform: none; background: transparent; }
+  .dock-tile, .dock-launcher-ico, .dock-showdesktop-ico { width: 37px; height: 37px; border-radius: 11px; }
+  .dock-tile .ico { width: 21px; height: 21px; }
+  .dock-tooltip { display: none; }
+  .dock-sep { height: 28px; margin: 0 1px 5px; flex-shrink: 0; }
+  .dock-showdesktop { display: none; }
+  .dock-dot { bottom: 2px; }
+
+  /* Launcher */
+  .launcher-backdrop { padding: calc(var(--topbar-h) + 6px) 8px 80px; }
+  .launcher-panel { max-height: calc(100dvh - var(--topbar-h) - 90px); border-radius: 19px; }
+  .launcher-user { padding: 12px 13px 10px; }
+  .launcher-brand, .launcher-esc { display: none; }
+  .launcher-search { margin: 10px 11px 3px; height: 43px; }
+  .launcher-search-input { font-size: 16px; }
+  .launcher-body { padding: 3px 11px 8px; }
+  .launcher-apps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; }
+  .launcher-app { padding: 10px 3px 8px; }
+  .launcher-app-name { font-size: 10.5px; }
+  .launcher-recents { grid-template-columns: 1fr; }
+  .launcher-foot { padding: 9px 13px; }
+
+  /* Spotlight */
+  .spotlight-backdrop { padding: 34px 8px 16px; }
+  .spotlight-panel { border-radius: 18px; }
+  .spot-head { height: 54px; padding: 0 13px; gap: 9px; }
+  .spot-input { font-size: 16px; }
+  .spot-esc { display: none; }
+  .spot-results { max-height: 56vh; }
+  .spot-brand { display: none; }
+  .spot-foot { gap: 10px; padding: 9px 12px; }
+
+  /* Toasts, modals, menus */
+  #toasts { left: 8px; right: 8px; top: calc(var(--topbar-h) + 8px); width: auto; align-items: stretch; }
+  .modal-backdrop { padding: 9px; }
+  .modal { border-radius: 18px; max-height: calc(100dvh - 18px); }
+  .modal-title { font-size: 24px; }
+  .modal-body { padding: 11px 16px 15px; }
+  .modal-head { padding: 14px 10px 0 16px; }
+  .modal-foot { padding: 11px 16px 13px; }
+  .modal-foot .btn { flex: 1; }
+  .field-row { grid-template-columns: 1fr; }
+  .input { height: 42px; font-size: 16px; }
+
+  /* Files */
+  .files-app { flex-direction: column; }
+  .files-side {
+    width: 100%; flex-direction: row; align-items: center; gap: 2px; flex-shrink: 0;
+    padding: 6px 7px; overflow-x: auto; overflow-y: hidden; border-right: 0; border-bottom: 1px solid var(--line);
+    scrollbar-width: none;
+  }
+  .files-side::-webkit-scrollbar { display: none; }
+  .side-eyebrow, .side-eyebrow-2, .side-spacer, .side-storage { display: none; }
+  .side-list { flex-direction: row; gap: 2px; flex-shrink: 0; }
+  .side-item { width: auto; height: 31px; padding: 0 9px; flex-shrink: 0; white-space: nowrap; font-size: 11.5px; gap: 5px; }
+  .files-toolbar { padding: 7px 8px; gap: 5px; flex-wrap: wrap; }
+  .files-nav { gap: 0; }
+  .files-nav .icon-btn { width: 28px; height: 28px; }
+  .breadcrumbs { flex: 1; min-width: 80px; }
+  .crumb { padding: 0 6px; height: 28px; font-size: 12px; max-width: 104px; }
+  .files-search { width: 100%; flex: 0 0 100%; margin-left: 0; }
+  .files-search-input { height: 35px; font-size: 16px; }
+  .files-actions { padding: 7px 8px; gap: 5px; }
+  .files-count { flex: 0 0 100%; padding-left: 2px; }
+  .files-action-group { width: 100%; margin-left: 0; gap: 4px; }
+  .files-action-group .btn-label { display: none; }
+  .files-action-group .btn-compact { padding: 0 9px; }
+  .files-action-group .split-main { padding: 0 9px; }
+  .view-switch { margin-left: auto; }
+  .files-content { padding: 4px 5px 12px; }
+  .files-row { grid-template-columns: minmax(0, 1fr) 62px 32px; min-height: 48px; padding-left: 6px; }
+  .files-row .col-date, .files-head .col-date { display: none; }
+  .files-head { min-height: 28px; }
+  .row-more { opacity: 1; width: 31px; height: 31px; }
+  .file-name { font-size: 12.5px; }
+  .files-grid { grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 5px; }
+  .card-thumb { height: 86px; }
+  .drop-overlay { inset: 6px; }
+
+  /* Editor */
+  .editor-toolbar { padding: 7px 8px; min-height: 45px; }
+  .editor-actions .btn-label { display: none; }
+  .editor-actions .btn { padding: 0 9px; }
+  .editor-gutter { width: 39px; padding: 13px 6px 60px 0; font-size: 11px; }
+  .editor-input { padding: 13px 11px 60px; font-size: 12px; }
+  .editor-preview { padding: 20px 16px 44px; }
+  .markdown-body h1 { font-size: 30px; }
+  .markdown-body h2 { font-size: 25px; }
+  .editor-status { padding: 5px 9px; }
+  .editor-status-right { display: none; }
+
+  /* Terminal */
+  .term-top { padding: 6px 10px; }
+  .term-top-hint { display: none; }
+  .term-output { padding: 11px 11px 6px; font-size: 11.5px; }
+  .term-input-row { padding: 8px 11px 11px; }
+  .term-input { font-size: 16px; }
+  .term-help-row { grid-template-columns: 1fr; gap: 0; padding: 5px 0; }
+  .term-help-cmd { font-weight: 600; }
+
+  /* Photos */
+  .photos-head { padding: 13px 12px 8px; align-items: center; gap: 8px; }
+  .photos-title { font-size: 27px; }
+  .photos-sub { font-size: 11px; }
+  .photos-head-actions .btn-label { display: none; }
+  .photos-head-actions .btn-compact { padding: 0 9px; }
+  .photos-grid { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 8px; padding: 5px 10px 16px; }
+  .photo-caption { padding-top: 6px; }
+  .viewer-top { padding: 6px 7px; gap: 4px; }
+  .viewer-name { font-size: 11.5px; }
+  .viewer-counter { display: none; }
+  .viewer-top .btn-label { display: none; }
+  .viewer-top .btn-compact { padding: 0 8px; }
+  .viewer-stage { padding: 9px 30px; }
+  .viewer-nav { width: 31px; height: 31px; }
+  .viewer-prev { left: 3px; }
+  .viewer-next { right: 3px; }
+  .viewer-bottom { padding: 7px 9px; gap: 6px; flex-wrap: wrap; }
+  .viewer-info { flex-wrap: wrap; white-space: normal; gap: 2px 5px; font-size: 10.5px; line-height: 1.4; }
+  .viewer-path, .viewer-fit { display: none; }
+  .viewer-zoom { margin-left: auto; }
+  .viewer-zoom-label { min-width: 32px; }
+
+  /* Music */
+  .music-app { flex-direction: column; overflow-y: auto; }
+  .music-side { width: 100%; max-height: 37%; flex-shrink: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .music-side-head { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px 6px; }
+  .music-heading { font-size: 25px; }
+  .music-list { max-height: 132px; padding: 2px 6px 8px; flex: 1; }
+  .music-row { padding: 6px 7px; }
+  .music-now { flex: 1; padding: 14px 15px 10px; overflow-y: visible; }
+  .music-art { width: min(132px, 40%); border-radius: 19px; margin-bottom: 10px; }
+  .music-disc-label .ico { width: 22px; height: 22px; }
+  .music-now-title { font-size: 23px; }
+  .music-now-artist { font-size: 11.5px; }
+  .music-progress { margin-top: 10px; }
+  .music-controls { margin-top: 5px; gap: 10px; }
+  .music-play { width: 47px; height: 47px; }
+  .music-now-foot { padding-top: 8px; justify-content: center; }
+  .music-source { display: none; }
+  .music-volume { width: 92px; }
+
+  /* App Center */
+  .store-inner { padding: 11px 11px 22px; }
+  .store-hero { padding: 18px 17px; min-height: 0; border-radius: 18px; margin-bottom: 12px; }
+  .store-hero-art { display: none; }
+  .store-hero-title { font-size: 32px; }
+  .store-hero-text { font-size: 12px; }
+  .store-grid { grid-template-columns: 1fr; gap: 9px; }
+  .store-card { padding: 13px 13px 12px; }
+  .store-chips { gap: 4px; }
+  .chip { height: 30px; padding: 0 9px; font-size: 11px; }
+
+  /* Calculator */
+  .calculator-app { padding: 9px; }
+  .calc-card { border-radius: 18px; max-height: none; }
+  .calc-display { padding: 13px 15px 11px; min-height: 88px; }
+  .calc-expression { font-size: 11px; }
+  .calc-result { font-size: 36px; }
+  .calc-result.is-long { font-size: 29px; }
+  .calc-result.is-xlong { font-size: 21px; }
+  .calc-history { display: none; }
+  .calc-pad { padding: 9px; gap: 6px; }
+  .calc-key { min-height: 42px; border-radius: 11px; font-size: 16px; }
+  .calc-zero.calc-key { padding-left: 17px; }
+
+  /* Paint */
+  .paint-toolbar { padding: 7px 7px; gap: 5px 6px; }
+  .paint-tool { padding: 0 8px; }
+  .paint-tool span { display: none; }
+  .paint-size-wrap { display: none; }
+  .paint-toolbar .btn-label { display: none; }
+  .paint-toolbar .btn-compact { padding: 0 9px; }
+  .paint-spacer { flex: 1; }
+  .paint-stage { padding: 10px; align-items: center; justify-content: center; }
+  .paint-canvas-wrap { padding: 4px; border-radius: 8px; }
+
+  /* Settings */
+  .settings-inner { padding: 15px 12px 26px; gap: 10px; }
+  .settings-title { font-size: 32px; }
+  .settings-lead { font-size: 12.5px; }
+  .settings-card { padding: 14px 13px 15px; border-radius: 16px; }
+  .settings-card-head { align-items: flex-start; margin-bottom: 12px; }
+  .settings-profile-row { gap: 9px; }
+  .settings-avatar { width: 42px; height: 42px; border-radius: 13px; font-size: 23px; }
+  .settings-form-inline .btn { margin-top: 0; }
+  .settings-wall-grid { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); gap: 5px; }
+  .settings-wall-name { font-size: 10px; }
+  .settings-accents { gap: 5px; }
+  .accent-pick { height: 33px; font-size: 11px; padding-right: 8px; }
+  .accent-dot { width: 23px; height: 23px; }
+  .settings-switch-row { align-items: flex-start; }
+  .storage-summary-big { font-size: 23px; }
+  .storage-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .settings-about { padding: 14px; border-radius: 16px; }
+  .settings-about .btn { width: 100%; }
+
+  /* Trash */
+  .trash-head { padding: 14px 13px 9px; align-items: center; }
+  .trash-title { font-size: 27px; }
+  .trash-sub { font-size: 11px; }
+  .trash-head .btn-compact { padding: 0 9px; }
+  .trash-head .btn-compact span { display: none; }
+  .trash-list { padding: 4px 9px 16px; }
+  .trash-row { flex-wrap: wrap; gap: 7px; padding: 9px; }
+  .trash-copy { flex: 1 1 calc(100% - 58px); }
+  .trash-actions { width: 100%; justify-content: flex-end; }
+  .trash-actions .btn { flex: 1; }
+
+  /* Video / PDF bars */
+  .video-bar .btn-label, .pdf-bar .btn-label { display: none; }
+  .video-bar .btn-compact, .pdf-bar .btn-compact { padding: 0 9px; }
+  .video-stage { padding: 8px; }
+}
+
+@media (max-width: 420px) {
+  .topbar { padding-right: 6px; }
+  .brand-btn-name { font-size: 20px; }
+  .topbar-actions { gap: 2px; }
+  .clock { display: none; }
+  .spot-foot .spot-hint:nth-of-type(2) { display: none; }
+  .files-action-group .btn-compact { height: 31px; }
+  .split-caret { padding: 0 5px; }
+  .view-btn { width: 27px; }
+  .term-help-cmd { font-size: 11px; }
+  .music-art { width: 116px; }
+}
+
+@media (max-height: 620px) and (min-width: 761px) {
+  .window { min-height: 200px; }
+  .music-art { width: min(160px, 46%); margin-bottom: 10px; }
+  .music-now { padding-top: 12px; }
+  .calc-display { min-height: 82px; padding: 12px 18px 10px; }
+  .calc-result { font-size: 34px; }
+  .calc-key { min-height: 34px; }
+  .settings-inner { padding-top: 16px; }
+}
+
+@media (max-height: 690px) {
+  .auth-hero { gap: 20px; }
+  .auth-headline { font-size: clamp(38px, 4.9vw, 62px); margin-bottom: 14px; }
+  .auth-lede { margin-bottom: 18px; }
+  .auth-hero-inner { padding: 2vh 0; }
+}
+
+/* Dark scrollbars inside dark app surfaces */
+.terminal-app, .photos-viewer, .music-now, .video-app, .viewer-canvas {
+  scrollbar-color: rgba(170, 192, 224, 0.28) transparent;
+}
+.launcher-panel, .spotlight-panel, .launcher-body, .spot-results, .music-now, .music-list, .store-scroll, .settings-scroll, .files-content, .files-grid, .trash-list {
+  scrollbar-color: rgba(110, 124, 146, 0.34) transparent;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .wall-glow { animation: none !important; }
+  .music-art.is-playing .music-disc { animation: none !important; }
+}
+
+/* Touch devices: remove hover-only affordances that hide controls */
+@media (hover: none) {
+  .row-more { opacity: 1; }
+  .dock-app:hover { transform: none; }
+}
